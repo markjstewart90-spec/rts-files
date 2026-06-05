@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>RTS Motor Incident Bump Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Nunito Sans',sans-serif;background:#c0c0c0;padding:20px;}
+.print-note{font-size:11px;color:#444;text-align:center;font-weight:600;letter-spacing:0.5px;padding:6px 0;margin-bottom:6px;}
+.fold-label{font-size:10px;color:#666;text-align:center;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:5px;}
+.trifold{width:100%;background:#fff;display:grid;grid-template-columns:1fr 1fr 1fr;border:1px solid #bbb;position:relative;margin-bottom:20px;}
+.trifold::before,.trifold::after{content:'';position:absolute;top:0;bottom:0;width:1.5px;background:repeating-linear-gradient(to bottom,#999 0,#999 6px,transparent 6px,transparent 12px);pointer-events:none;z-index:10;}
+.trifold::before{left:calc(33.333% - 0.75px);}
+.trifold::after{left:calc(66.666% - 0.75px);}
+.panel{padding:14px 13px;min-height:270px;position:relative;overflow:hidden;}
+
+/* Cover panel */
+.panel-cover{background:#E2271D;display:flex;flex-direction:column;justify-content:space-between;}
+.eyebrow{font-size:8.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.7);margin-bottom:4px;}
+.panel-cover h1{font-size:23px;font-weight:800;color:#fff;line-height:1.1;}
+.call-label{font-size:8px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin:12px 0 3px;}
+.phone{font-size:14px;font-weight:800;color:#fff;}
+.policy-box{background:rgba(255,255,255,0.15);border:0.5px solid rgba(255,255,255,0.3);border-radius:4px;padding:7px 9px;margin-top:10px;}
+.policy-box .plabel{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.65);}
+.policy-box .pval{font-size:9px;font-weight:700;color:#fff;margin-top:3px;}
+.company-name{font-size:10px;font-weight:800;color:rgba(255,255,255,0.9);}
+.company-sub{font-size:8px;color:rgba(255,255,255,0.55);font-weight:600;margin-top:1px;}
+
+/* Dark instructions panel */
+.panel-dark{background:#3D4550;}
+.panel-dark .section-head{color:#E2271D;border-bottom-color:#E2271D;}
+.no-admit{font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#E2271D;margin-bottom:9px;}
+.inst-item{display:flex;gap:7px;margin-bottom:7px;}
+.inst-num{background:#E2271D;color:#fff;font-size:8px;font-weight:800;width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+.inst-text{font-size:8.5px;color:rgba(255,255,255,0.82);line-height:1.45;}
+.inst-text strong{color:#fff;}
+.mit-box{margin-top:10px;background:rgba(226,39,29,0.18);border-left:2px solid #E2271D;padding:6px 8px;border-radius:0 3px 3px 0;}
+.mit-box p{font-size:7.5px;color:rgba(255,255,255,0.8);line-height:1.5;}
+.mit-box strong{color:#fff;}
+
+/* White form panels */
+.panel-white{background:#fff;}
+.section-head{font-size:8px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:#E2271D;border-bottom:1.5px solid #E2271D;padding-bottom:4px;margin-bottom:10px;}
+.field{margin-bottom:7px;}
+.field label{font-size:7.5px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:#666;display:block;margin-bottom:2px;}
+.field .line{height:20px;border-bottom:1px solid #bbb;background:#f8f8f8;border-radius:2px 2px 0 0;}
+.frow{display:grid;gap:6px;margin-bottom:7px;}
+.frow.two{grid-template-columns:1fr 1fr;}
+.yn-row{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.yn-opt{display:flex;align-items:center;gap:3px;font-size:9px;color:#555;}
+.yn-box{width:12px;height:12px;border:1px solid #bbb;border-radius:2px;}
+.claims-box{background:#f3f3f3;border-left:2.5px solid #E2271D;padding:8px 9px;margin-top:10px;border-radius:0 3px 3px 0;}
+.claims-box .clabel{font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#E2271D;margin-bottom:5px;}
+.claims-box p{font-size:8px;color:#444;line-height:1.65;}
+.notice-strip{background:rgba(226,39,29,0.07);border:0.5px solid rgba(226,39,29,0.25);border-radius:3px;padding:6px 8px;margin-top:8px;}
+.notice-strip p{font-size:7.5px;color:#333;line-height:1.45;}
+.notice-strip strong{color:#E2271D;font-weight:700;}
+
+/* Third party back panel */
+.panel-back{background:#E2271D;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:10px;}
+.back-sub{font-size:8px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.6);}
+.back-co{font-size:13px;font-weight:800;color:#fff;line-height:1.3;}
+.back-div{width:36px;height:1px;background:rgba(255,255,255,0.25);}
+.back-call{font-size:8px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,0.65);margin-bottom:3px;}
+.back-phone{font-size:14px;font-weight:800;color:#fff;}
+.back-url{font-size:8px;font-weight:700;color:rgba(255,255,255,0.45);position:absolute;bottom:10px;}
+
+@media print{
+  body{background:#fff;padding:0;}
+  .print-note,.fold-label{display:none;}
+  .trifold{border:0.5px solid #ccc;margin-bottom:0;page-break-after:always;}
+}
+</style>
+</head>
+<body>
+
+<p class="print-note">Print on A4 landscape — cut out both strips, fold along dashed lines</p>
+
+<!-- INSIDE FACE -->
+<p class="fold-label">Inside face — unfold to complete</p>
+<div class="trifold">
+
+  <!-- Panel 1: Instructions -->
+  <div class="panel panel-dark">
+    <div class="section-head">What to do</div>
+    <div class="no-admit">Do not admit liability</div>
+    <div class="inst-item"><div class="inst-num">1</div><div class="inst-text">Stay calm.</div></div>
+    <div class="inst-item"><div class="inst-num">2</div><div class="inst-text">Call Emergency Services if anyone is hurt. If the other vehicle leaves without stopping, note their details.</div></div>
+    <div class="inst-item"><div class="inst-num">3</div><div class="inst-text">Complete your details, tear off the section and give it to the 3rd party. Retain the card to report the incident.</div></div>
+    <div class="inst-item"><div class="inst-num">4</div><div class="inst-text">Get names, addresses and phone numbers of all passengers, pedestrians and witnesses.</div></div>
+    <div class="inst-item"><div class="inst-num">5</div><div class="inst-text">If safe to do so, take photos of damage and the incident scene.</div></div>
+    <div class="inst-item"><div class="inst-num">6</div><div class="inst-text"><strong>Report the incident to your line manager immediately.</strong></div></div>
+    <div class="mit-box"><p><strong>Mitigation of losses:</strong> Subject to liability RTS will assist with vehicle repairs and a replacement vehicle free of charge. Report to your line manager — do not contact the insurer directly.</p></div>
+  </div>
+
+  <!-- Panel 2: Witness details -->
+  <div class="panel panel-white">
+    <div class="section-head">Please record witness details here</div>
+    <div class="field"><label>Witness name</label><div class="line"></div></div>
+    <div class="field"><label>Address</label><div class="line"></div></div>
+    <div class="field"><label>&nbsp;</label><div class="line"></div></div>
+    <div class="frow two">
+      <div class="field"><label>Town / City</label><div class="line"></div></div>
+      <div class="field"><label>Postcode</label><div class="line"></div></div>
+    </div>
+    <div class="field"><label>Phone number</label><div class="line"></div></div>
+    <div class="field"><label>Witness location</label><div class="line"></div></div>
+    <div class="frow two">
+      <div class="field"><label>No. of occupants (other vehicle)</label><div class="line"></div></div>
+      <div class="field"><label>Gender and approx. age</label><div class="line"></div></div>
+    </div>
+    <div class="field">
+      <label>Did emergency services attend?</label>
+      <div class="yn-row">
+        <div class="yn-opt"><div class="yn-box"></div>&nbsp;Yes</div>
+        <div class="yn-opt"><div class="yn-box"></div>&nbsp;No</div>
+      </div>
+    </div>
+    <div class="field"><label>If yes, their reference number</label><div class="line" style="margin-top:3px;"></div></div>
+  </div>
+
+  <!-- Panel 3: Cover -->
+  <div class="panel panel-cover">
+    <div>
+      <div class="eyebrow">Motor incident</div>
+      <h1>Bump<br>Card</h1>
+      <div class="call-label">For help and advice call</div>
+      <div class="phone">0191 447 4150</div>
+      <div class="policy-box">
+        <div class="plabel">Fleet insurance details</div>
+        <div class="pval">Insurer: Aviva</div>
+        <div class="pval">Policy no: 97MF18228025</div>
+      </div>
+    </div>
+    <div>
+      <div class="company-name">Rapid Tooling Solutions Ltd</div>
+      <div class="company-sub">rapid-tooling.co.uk</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- OUTSIDE FACE -->
+<p class="fold-label">Outside face — tear off and give to other driver</p>
+<div class="trifold">
+
+  <!-- Panel 1: Other driver details -->
+  <div class="panel panel-white">
+    <div class="section-head">Please record the other driver's details here</div>
+    <div class="field"><label>Name</label><div class="line"></div></div>
+    <div class="field"><label>Address</label><div class="line"></div></div>
+    <div class="field"><label>&nbsp;</label><div class="line"></div></div>
+    <div class="frow two">
+      <div class="field"><label>Town / City</label><div class="line"></div></div>
+      <div class="field"><label>Postcode</label><div class="line"></div></div>
+    </div>
+    <div class="field"><label>Phone number</label><div class="line"></div></div>
+    <div class="frow two">
+      <div class="field"><label>Vehicle make / model</label><div class="line"></div></div>
+      <div class="field"><label>Registration</label><div class="line"></div></div>
+    </div>
+    <div class="field"><label>Insurance company</label><div class="line"></div></div>
+    <div class="field"><label>Policy number</label><div class="line"></div></div>
+    <div class="field"><label>Date / Time / Location</label><div class="line"></div></div>
+  </div>
+
+  <!-- Panel 2: RTS driver details + report to -->
+  <div class="panel panel-white">
+    <div class="section-head">Please fill in your details and give this card to the other driver</div>
+    <div class="field"><label>RTS driver name</label><div class="line"></div></div>
+    <div class="field"><label>Department / location</label><div class="line"></div></div>
+    <div class="frow two">
+      <div class="field"><label>Vehicle make / model</label><div class="line"></div></div>
+      <div class="field"><label>Registration</label><div class="line"></div></div>
+    </div>
+    <div class="claims-box">
+      <div class="clabel">Report to</div>
+      <p>Rapid Tooling Solutions Ltd<br>
+      Unit 9, Queens Court North<br>
+      Third Avenue<br>
+      Team Valley Trading Estate<br>
+      NE11 0BU<br>
+      Tel: 0191 447 4150<br>
+      info@rapid-tooling.co.uk</p>
+    </div>
+    <div class="notice-strip">
+      <p><strong>Important:</strong> Subject to liability RTS will assist with repairs and arrange a no-cost replacement vehicle. Please report the incident to your line manager before contacting the insurer.</p>
+    </div>
+  </div>
+
+  <!-- Panel 3: Third party facing back of cover -->
+  <div class="panel panel-back">
+    <div class="back-sub">You've been in an incident with a</div>
+    <div class="back-co">Rapid Tooling<br>Solutions Ltd</div>
+    <div style="font-size:8px;color:rgba(255,255,255,0.6);font-weight:600;">vehicle</div>
+    <div class="back-div"></div>
+    <div>
+      <div class="back-call">Please call us on</div>
+      <div class="back-phone">0191 447 4150</div>
+    </div>
+    <div class="back-url">rapid-tooling.co.uk</div>
+  </div>
+
+</div>
+
+<p class="print-note">Fold: right panel in first (cover), then left panel folds over the top</p>
+
+</body>
+</html>
